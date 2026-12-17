@@ -287,6 +287,10 @@ def export_stats():
         headers={"Content-Disposition": 'attachment; filename="edge_detection_stats.json"'},
     )
 
+@app.after_request
+def add_uas_header(resp):
+    resp.headers["X-UAS-Group"] = os.environ.get("UAS_GROUP", "Kelompok 2505110004")
+    return resp
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))
